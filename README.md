@@ -22,9 +22,7 @@ GDP, ESI and industrial production are never inputs. They are only used to check
 ## Run
 ```bash
 pip install -r requirements.txt
-export ENTSOE_TOKEN=...                                  # free: transparency.entsoe.eu
-export CDSE_CLIENT_ID=... CDSE_CLIENT_SECRET=...         # free: dataspace.copernicus.eu
-export FIRMS_MAP_KEY=...                                 # free: firms.modaps.eosdis.nasa.gov/api
+cp .env.example .env        # then paste your 4 keys into .env (how to get each one is written in the file)
 python scai_weekly.py                                    # or run cell by cell (# %%) in VS Code / Jupyter
 ```
 Raw downloads are cached in `./data_raw/` with a `fetched_utc` stamp. `SCAI_OFFLINE=1` runs from the cache only. A failed download or an unverified ID halts the run and names the source.

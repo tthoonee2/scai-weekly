@@ -22,7 +22,7 @@
 # | 8 | CURVE   | Lead  | Yield curve slope 10y - 3m (euro area AAA)         | ECB yield curves              |  +   |
 #
 # Credentials (environment variables): ENTSOE_TOKEN (POWER, PRICE), CDSE_CLIENT_ID + CDSE_CLIENT_SECRET (NO2),
-# FIRMS_MAP_KEY (HEAT). All are free registrations. SCAI_OFFLINE=1 runs from ./data_raw only.
+# FIRMS_MAP_KEY (HEAT). All are free. Put them in .env (copy .env.example). SCAI_OFFLINE=1 runs from ./data_raw only.
 
 # %% 1. SETTINGS (everything you might want to change is here)
 import os, io, json, math, time, datetime as dt
@@ -34,6 +34,16 @@ import matplotlib
 import matplotlib.pyplot as plt
 from xml.etree import ElementTree as ET
 
+def load_env_file(path=".env"):
+    """Read KEY=value lines from .env into the environment. Variables already set in the shell win."""
+    if os.path.exists(path):
+        for line in open(path):
+            key, sep, value = line.strip().partition("=")
+            value = value.strip().strip('"').strip("'")
+            if sep and key and value and not key.startswith("#"):      # blank placeholders are ignored
+                os.environ.setdefault(key.strip(), value)
+
+load_env_file()      # keys live in .env (see .env.example), never in this file
 TODAY = pd.Timestamp(os.environ.get("SCAI_TODAY", dt.date.today().isoformat()))
 RELEASE = TODAY - pd.Timedelta(days=TODAY.weekday())      # the Monday we publish for
 START = "2018-01-01"                                       # first date we download
